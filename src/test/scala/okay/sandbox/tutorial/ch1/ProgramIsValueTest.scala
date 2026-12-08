@@ -3,7 +3,7 @@ package okay.sandbox.tutorial.ch1
 import munit.FunSuite
 import org.scalatest.matchers.should.Matchers.*
 
-
+// https://github.com/okay-effects/okay/blob/master/docs/tutorial.md
 class ProgramIsValueTest extends FunSuite:
 
   import ProgramIsValue.*

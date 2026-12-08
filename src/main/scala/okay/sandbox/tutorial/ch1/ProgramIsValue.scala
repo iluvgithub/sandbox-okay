@@ -1,9 +1,12 @@
-package okay.sandbox.tutorial.ch1 
+package okay.sandbox.tutorial.ch1
 
 import okay.*
 import okay.std.*
 
-/** Tutorial: chapter 1 - A program is a value.
+/**
+ * https://github.com/okay-effects/okay/blob/master/docs/tutorial.md
+ *
+ * Tutorial: chapter 1 - A program is a value.
  *
  * `import okay.*` is the machine's facade -- the same words (`!`, `%`, `+`,
  * `handle`, `run`, `perform`, `raise`, `State`, `Writer`, `Throws`) over the
@@ -58,23 +61,23 @@ object ProgramIsValue:
   def bothWithTypeDecompositionReverseOrder: Either[String, (Int, Long)] =
     val noRisk: Long ! RowOfTwoEffects = risky(5)
     val errHandler: Handler[Throws % String, [A] =>> Either[String, A]] = Throws.either[String]
-    val solveErrPart : Either[String, Long] ! (State % Int) = risky(5).handle(errHandler)
+    val solveErrPart: Either[String, Long] ! (State % Int) = risky(5).handle(errHandler)
 
-    val stateHandler1 : Handler[State % Int, [A] =>> (Int, A)] = State(1) //
+    val stateHandler1: Handler[State % Int, [A] =>> (Int, A)] = State(1) //
     val solveStatePart: (Int, Long) ! Throws % String = risky(5).handle(stateHandler1)
 
     val finalSolution: Either[String, (Int, Long)] ! Pure = solveStatePart.handle(errHandler)
     finalSolution.run
 
   val bothBad: Either[String, (Int, Long)] =
-    risky(-3).handle(
-      State(0) // Handler[State % Int, [A] =>> (Int, A)]
-    ).handle(Throws.either[String]
-    ).run // Left("negative")
+    risky(-3)
+      .handle(State(0)) // Handler[State % Int, [A] =>> (Int, A)]
+      .handle(Throws.either[String])
+      .run // Left("negative")
 
-  val bothBadReverse =
-    risky(-3).handle(
-      Throws.either[String]   // Handler[Throws % String
-    ).handle(State(0) // Handler[State % Int, [A] =>> (Int, A)]
-    ).run // Left("negative")
+  val bothBadReverse: (Int, Either[String, Long]) =
+    risky(-3)
+      .handle(Throws.either[String]) // Handler[Throws % String
+      .handle(State(0)) // Handler[State % Int, [A] =>> (Int, A)]
+      .run // Left("negative")
 
