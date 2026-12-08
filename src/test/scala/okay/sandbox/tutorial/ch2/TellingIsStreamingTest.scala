@@ -12,6 +12,6 @@ class TellingIsStreamingTest:
     first3 shouldBe List(1000000, 999999, 999998)
     found shouldBe Some(999999)
     foundInList shouldBe Some(4)
-    told shouldBe(List(4, 2, 0, 2), 1)
+    told shouldBe (List(4, 2, 0, 2), 1)
     sq3 shouldBe List(1L, 4L, 9L)
     fib11 shouldBe 55L
