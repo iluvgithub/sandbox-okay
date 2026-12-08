@@ -3,10 +3,11 @@ package okay.sandbox.tutorial.ch2
 import okay.*
 import okay.std.*
 
-/** Tutorial: chapter 2 - Telling is streaming.
+/**
+ * Tutorial: chapter 2 - Telling is streaming.
  *
- * A million-step program is a lazy value; readers stop where they have read
- * enough (fold-until), and `!.loop` is the tailRecM of programs.
+ * A million-step program is a lazy value; readers stop where they have read enough (fold-until),
+ * and `!.loop` is the tailRecM of programs.
  */
 object TellingIsStreaming:
 
@@ -17,11 +18,10 @@ object TellingIsStreaming:
       then {
         val o: Either[Int, Unit] ! Writer % Int = pure(Right[Int, Unit](()))
         o
-      }
-      else {
+      } else {
         val o: Either[Int, Unit] ! Writer % Int = Writer.tell(n).map(_ => Left(n - 1))
         o
-      }
+      },
     )
 
   val first3: List[Int] = {
@@ -40,7 +40,7 @@ object TellingIsStreaming:
   // a LOOP whose state decides when to stop: !.loop, the tailRecM of programs
   val digits: Int ! Writer % Int =
     !.loop(2024)(n =>
-      Writer.tell(n % 10).map(_ => if n < 10 then Right(1) else Left(n / 10))
+      Writer.tell(n % 10).map(_ => if n < 10 then Right(1) else Left(n / 10)),
     )
 
   val told: (Seq[Int], Int) =
@@ -48,7 +48,7 @@ object TellingIsStreaming:
 
   // Gen is a generator: the body runs to its next tell when asked
   val squares: Gen[Long] = Gen.unfold(1L)(i => Some((i, i + 1))).map(n => n * n)
-  val sq3: List[Long] = squares.take(3).toList // List(1, 4, 9)
+  val sq3: List[Long]    = squares.take(3).toList // List(1, 4, 9)
 
   val fib: Gen[Long] = Gen.unfold((0L, 1L)) { case (a, b) => Some((a, (b, a + b))) }
-  val fib11: Long = fib.iterator.drop(10).next() // 55
+  val fib11: Long    = fib.iterator.drop(10).next() // 55
