@@ -25,6 +25,8 @@
     <scala.maven.plugin.version>4.8.1</scala.maven.plugin.version>
     <maven.compiler.plugin.version>3.13.0</maven.compiler.plugin.version>
     <build.helper.maven.plugin.version>3.5.0</build.helper.maven.plugin.version>
+    <spotless.maven.plugin.version>2.44.3</spotless.maven.plugin.version>
+
   </properties>
 
   <dependencies>
@@ -122,6 +124,31 @@
           </execution>
         </executions>
       </plugin>
+      <!-- Spotless -->
+      <plugin>
+        <groupId>com.diffplug.spotless</groupId>
+        <artifactId>spotless-maven-plugin</artifactId>
+        <version>${spotless.maven.plugin.version}</version>
+        <configuration>
+          <scala>
+            <scalafmt>
+              <version>3.8.3</version>
+              <file>${project.basedir}/.scalafmt.conf</file>
+            </scalafmt>
+          </scala>
+        </configuration>
+        <executions>
+          <execution>
+            <id>spotless-check</id>
+            <phase>validate</phase>
+            <goals>
+              <goal>apply</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+
+
 
       <plugin>
         <groupId>net.alchim31.maven</groupId>
