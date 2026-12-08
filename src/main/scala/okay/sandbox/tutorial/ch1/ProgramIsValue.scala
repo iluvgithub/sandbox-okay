@@ -43,7 +43,10 @@ object ProgramIsValue:
     }
 
   val both: Either[String, (Int, Long)] =
-    risky(5).handle(State(0)).handle(Throws.either[String]).run // Right((5, 6L))
+    risky(5)
+      .handle(State(0))
+      .handle(Throws.either[String])
+      .run // Right((5, 6L))
 
   def bothWithTypeDecomposition: Either[String, (Int, Long)] =
     val noRisk: Long ! RowOfTwoEffects = risky(5)
