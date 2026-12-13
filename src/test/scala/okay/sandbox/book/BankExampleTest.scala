@@ -7,7 +7,7 @@ import okay.sandbox.book.Runner.run
 import org.scalatest.matchers.should.Matchers.*
 
 import scala.util.*
-
+// https://okay-effects.github.io/language.html
 class BankExampleTest extends FunSuite:
 
   test("Bank account"):
