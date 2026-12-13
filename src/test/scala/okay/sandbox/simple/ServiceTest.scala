@@ -8,15 +8,15 @@ import org.scalatest.matchers.should.Matchers.*
 // https://okay-effects.github.io/start.html
 class ServiceTest extends FunSuite:
 
+  val dayProgram: List[String] ! Service =
+    for
+      a <- service.serve("ann")
+      b <- service.serve("bob")
+      c <- service.serve("cid")
+    yield List(a, b, c)
+
   test("chain effects"):
     // arrange
-    val dayProgram: List[String] ! Service =
-      for
-        a <- service.serve("ann")
-        b <- service.serve("bob")
-        c <- service.serve("cid")
-      yield List(a, b, c)
-
     val f: Int => Config => (List[String] ! Service) => (Int, (List[String], List[String])) ! Pure =
       s0 =>
         cfg =>
@@ -29,6 +29,7 @@ class ServiceTest extends FunSuite:
     // act
     val o3 = run(f(1)(Config("Hello", 2))(dayProgram))
     val o4 = run(f(1)(Config("Hello", 3))(dayProgram))
+    val o5 = run(f(0)(Config("Hello", 2))(dayProgram))
 
     // assert
     o3 shouldBe(
@@ -41,6 +42,13 @@ class ServiceTest extends FunSuite:
 
     o4 shouldBe(
       3,
+      (
+        List("served ann", "served bob", "refused cid: busy"),
+        List("Hello ann", "Hello bob", "try later"),
+      ),
+    )
+    o5 shouldBe(
+      2,
       (
         List("served ann", "served bob", "refused cid: busy"),
         List("Hello ann", "Hello bob", "try later"),
