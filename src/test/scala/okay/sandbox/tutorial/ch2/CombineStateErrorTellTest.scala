@@ -28,7 +28,6 @@ class CombineStateErrorTellTest extends FunSuite:
     x1 shouldBe Right((2, (List(1, 3, 2, 1), ())))
     x2 shouldBe Left("negative")
 
-
   test("three effects, IN another ORDER"):
 
     // arrange
@@ -42,9 +41,8 @@ class CombineStateErrorTellTest extends FunSuite:
     val x1 = runIt(ef1)
     val x2 = runIt(ef2)
     // assert
-    x1 shouldBe(List(1, 3, 2, 1), Right((2, ())))
-    x2 shouldBe(List(1), Left("negative"))
-
+    x1 shouldBe (List(1, 3, 2, 1), Right((2, ())))
+    x2 shouldBe (List(1), Left("negative"))
 
   test("three effects, IN yet another ORDER"):
 
@@ -59,9 +57,5 @@ class CombineStateErrorTellTest extends FunSuite:
     val x1 = runIt(ef1)
     val x2 = runIt(ef2)
     // assert
-    x1 shouldBe(List(1, 3, 2, 1), (2, Right(())))
-    x2 shouldBe(List(1), (0, Left("negative")))
-
-
-
-
+    x1 shouldBe (List(1, 3, 2, 1), (2, Right(())))
+    x2 shouldBe (List(1), (0, Left("negative")))
