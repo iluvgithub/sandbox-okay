@@ -32,7 +32,7 @@ class ServiceTest extends FunSuite:
     val o5 = run(f(0)(Config("Hello", 2))(dayProgram))
 
     // assert
-    o3 shouldBe(
+    o3 shouldBe (
       2,
       (
         List("served ann", "refused bob: busy", "refused cid: busy"),
@@ -40,14 +40,14 @@ class ServiceTest extends FunSuite:
       ),
     )
 
-    o4 shouldBe(
+    o4 shouldBe (
       3,
       (
         List("served ann", "served bob", "refused cid: busy"),
         List("Hello ann", "Hello bob", "try later"),
       ),
     )
-    o5 shouldBe(
+    o5 shouldBe (
       2,
       (
         List("served ann", "served bob", "refused cid: busy"),

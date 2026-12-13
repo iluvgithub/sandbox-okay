@@ -8,19 +8,21 @@ enum Counter[X]:
   case Peek extends Counter[Int]
 
 // Comp builder
-def tick[R[_] : Has[Counter]]: Unit ! R = perform[Counter](Counter.Tick)
-def peek[R[_] : Has[Counter]]: Int ! R = perform[Counter](Counter.Peek)
+def tick[R[_]: Has[Counter]]: Unit ! R = perform[Counter](Counter.Tick)
+def peek[R[_]: Has[Counter]]: Int ! R  = perform[Counter](Counter.Peek)
 
 // Handler
 def counting[R[_], Rest[_], A](p: A ! R)(using Split[Counter, R, Rest]): (Int, A) ! Rest =
-  handle(p, 0, new StatefulTailHandler[Counter, Int, Rest, A, (Int, A)]:
-    def ret(n: Int, a: A) = pure((n, a))
+  handle(
+    p,
+    0,
+    new StatefulTailHandler[Counter, Int, Rest, A, (Int, A)]:
+      def ret(n: Int, a: A) = pure((n, a))
 
-    def answer[X](cell: Cell[Int], op: Counter[X]): X = op match
-      case Counter.Tick => cell.set(cell.get + 1)
-      case Counter.Peek => cell.get
-
-    )
+      def answer[X](cell: Cell[Int], op: Counter[X]): X = op match
+        case Counter.Tick => cell.set(cell.get + 1)
+        case Counter.Peek => cell.get,
+  )
 
 object Main:
 
