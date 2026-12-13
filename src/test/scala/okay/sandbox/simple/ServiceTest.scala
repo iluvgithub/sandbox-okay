@@ -17,16 +17,23 @@ class ServiceTest extends FunSuite:
         c <- service.serve("cid")
       yield List(a, b, c)
 
-
     val f: Int => Config => (List[String] ! Service) => (Int, (List[String], List[String])) ! Pure =
-      s0 => cfg => prg => state(s0)(
-        writer[String](
-          reader(cfg)(prg)
-        )
-      )
+      s0 =>
+        cfg =>
+          prg =>
+            state(s0)(
+              writer[String](
+                reader(cfg)(prg),
+              ),
+            )
     // act
     val o3 = run(f(1)(Config("Hello", 2))(dayProgram))
 
     // assert
-    o3 shouldBe(2, (List("served ann", "refused bob: busy", "refused cid: busy"), List("Hello ann", "try later", "try later")))
-
+    o3 shouldBe (
+      2,
+      (
+        List("served ann", "refused bob: busy", "refused cid: busy"),
+        List("Hello ann", "try later", "try later"),
+      ),
+    )

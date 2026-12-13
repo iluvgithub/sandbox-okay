@@ -3,175 +3,209 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 
-  <modelVersion>4.0.0</modelVersion>
+    <modelVersion>4.0.0</modelVersion>
 
-  <groupId>okay.sandbox</groupId>
-  <artifactId>sandbox-okay</artifactId>
-  <version>1.0.0-SNAPSHOT</version>
-  <packaging>jar</packaging>
+    <groupId>okay.sandbox</groupId>
+    <artifactId>sandbox-okay</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
 
-  <properties>
-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.release>25</maven.compiler.release>
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>25</maven.compiler.release>
 
-    <scala.version>3.9.0</scala.version>
-    <scala.binary.version>3</scala.binary.version>
+        <scala.version>3.9.0</scala.version>
+        <scala.binary.version>3</scala.binary.version>
 
-    <munit.version>1.0.4</munit.version>
+        <munit.version>1.0.4</munit.version>
 
-    <!-- ScalaTest -->
-    <scalatest.version>3.2.19</scalatest.version>
+        <!-- ScalaTest -->
+        <scalatest.version>3.2.19</scalatest.version>
 
-    <scala.maven.plugin.version>4.8.1</scala.maven.plugin.version>
-    <maven.compiler.plugin.version>3.13.0</maven.compiler.plugin.version>
-    <build.helper.maven.plugin.version>3.5.0</build.helper.maven.plugin.version>
-    <spotless.maven.plugin.version>2.44.3</spotless.maven.plugin.version>
+        <scala.maven.plugin.version>4.8.1</scala.maven.plugin.version>
+        <maven.compiler.plugin.version>3.13.0</maven.compiler.plugin.version>
+        <build.helper.maven.plugin.version>3.5.0</build.helper.maven.plugin.version>
+        <spotless.maven.plugin.version>2.44.3</spotless.maven.plugin.version>
 
-  </properties>
+        <okay.version>0.2.0-SNAPSHOT</okay.version>
+        <okay-effects.version>0.1.2-SNAPSHOT</okay-effects.version>
 
-  <dependencies>
+    </properties>
 
-    <dependency>
-      <groupId>org.scala-lang</groupId>
-      <artifactId>scala3-library_3</artifactId>
-      <version>${scala.version}</version>
-    </dependency>
+    <dependencies>
 
-    <!-- okay: the freer effect library and its standard effects + streams -->
-    <dependency>
-      <groupId>io.github.okay-effects</groupId>
-      <artifactId>okay-freer_3</artifactId>
-      <version>0.2.0-SNAPSHOT</version>
-    </dependency>
-    <dependency>
-      <groupId>io.github.okay-effects</groupId>
-      <artifactId>okay-std_3</artifactId>
-      <version>0.2.0-SNAPSHOT</version>
-    </dependency>
-    <dependency>
-      <groupId>io.github.okay-effects</groupId>
-      <artifactId>okay-stream_3</artifactId>
-      <version>0.2.0-SNAPSHOT</version>
-    </dependency>
+        <dependency>
+            <groupId>org.scala-lang</groupId>
+            <artifactId>scala3-library_3</artifactId>
+            <version>${scala.version}</version>
+        </dependency>
 
-    <!-- MUnit -->
-    <dependency>
-      <groupId>org.scalameta</groupId>
-      <artifactId>munit_3</artifactId>
-      <version>${munit.version}</version>
-      <scope>test</scope>
-    </dependency>
+        <!-- okay: the freer effect library and its standard effects + streams -->
+        <dependency>
+            <groupId>io.github.okay-effects</groupId>
+            <artifactId>okay-freer_3</artifactId>
+            <version>${okay.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.github.okay-effects</groupId>
+            <artifactId>okay-std_3</artifactId>
+            <version>${okay.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.github.okay-effects</groupId>
+            <artifactId>okay-stream_3</artifactId>
+            <version>${okay.version}</version>
+        </dependency>
 
-    <!-- ScalaTest -->
-    <dependency>
-      <groupId>org.scalatest</groupId>
-      <artifactId>scalatest_3</artifactId>
-      <version>${scalatest.version}</version>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>junit</groupId>
-      <artifactId>junit</artifactId>
-      <version>4.13.2</version>
-      <scope>test</scope>
-    </dependency>
+            <!-- the interface and the standard effects -->
+            <dependency>
+                <groupId>io.github.okay-effects</groupId>
+                <artifactId>okay-effects_3</artifactId>
+                <version>${okay-effects.version}</version>
+            </dependency>
 
-  </dependencies>
+            <!-- an implementation to run on -->
+            <dependency>
+                <groupId>io.github.okay-effects</groupId>
+                <artifactId>okay-effects-machine_3</artifactId>
+                <version>${okay-effects.version}</version>
+            </dependency>
 
-  <build>
-    <sourceDirectory>src/main/scala</sourceDirectory>
-    <testSourceDirectory>src/test/scala</testSourceDirectory>
+            <!-- streams, used in step 6 -->
+            <dependency>
+                <groupId>io.github.okay-effects</groupId>
+                <artifactId>okay-effects-stream_3</artifactId>
+                <version>${okay-effects.version}</version>
+            </dependency>
 
-    <plugins>
+        <dependency>
+            <groupId>org.typelevel</groupId>
+            <artifactId>cats-core_3</artifactId>
+            <version>2.13.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.typelevel</groupId>
+            <artifactId>cats-effect_3</artifactId>
+            <version>3.6.1</version>
+        </dependency>
 
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-compiler-plugin</artifactId>
-        <version>${maven.compiler.plugin.version}</version>
-        <configuration>
-          <release>25</release>
-        </configuration>
-      </plugin>
+        <!-- MUnit -->
+        <dependency>
+            <groupId>org.scalameta</groupId>
+            <artifactId>munit_3</artifactId>
+            <version>${munit.version}</version>
+            <scope>test</scope>
+        </dependency>
 
-      <plugin>
-        <groupId>org.codehaus.mojo</groupId>
-        <artifactId>build-helper-maven-plugin</artifactId>
-        <version>${build.helper.maven.plugin.version}</version>
-        <executions>
-          <execution>
-            <id>add-java-source</id>
-            <phase>generate-sources</phase>
-            <goals>
-              <goal>add-source</goal>
-            </goals>
-            <configuration>
-              <sources>
-                <source>src/main/java</source>
-              </sources>
-            </configuration>
-          </execution>
-          <execution>
-            <id>add-java-test-source</id>
-            <phase>generate-test-sources</phase>
-            <goals>
-              <goal>add-test-source</goal>
-            </goals>
-            <configuration>
-              <sources>
-                <source>src/test/java</source>
-              </sources>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
-      <!-- Spotless -->
-      <plugin>
-        <groupId>com.diffplug.spotless</groupId>
-        <artifactId>spotless-maven-plugin</artifactId>
-        <version>${spotless.maven.plugin.version}</version>
-        <configuration>
-          <scala>
-            <scalafmt>
-              <version>3.8.3</version>
-              <file>${project.basedir}/.scalafmt.conf</file>
-            </scalafmt>
-          </scala>
-        </configuration>
-        <executions>
-          <execution>
-            <id>spotless-check</id>
-            <phase>validate</phase>
-            <goals>
-              <goal>apply</goal>
-            </goals>
-          </execution>
-        </executions>
-      </plugin>
+        <!-- ScalaTest -->
+        <dependency>
+            <groupId>org.scalatest</groupId>
+            <artifactId>scalatest_3</artifactId>
+            <version>${scalatest.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <sourceDirectory>src/main/scala</sourceDirectory>
+        <testSourceDirectory>src/test/scala</testSourceDirectory>
+
+        <plugins>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${maven.compiler.plugin.version}</version>
+                <configuration>
+                    <release>25</release>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>${build.helper.maven.plugin.version}</version>
+                <executions>
+                    <execution>
+                        <id>add-java-source</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>add-source</goal>
+                        </goals>
+                        <configuration>
+                            <sources>
+                                <source>src/main/java</source>
+                            </sources>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>add-java-test-source</id>
+                        <phase>generate-test-sources</phase>
+                        <goals>
+                            <goal>add-test-source</goal>
+                        </goals>
+                        <configuration>
+                            <sources>
+                                <source>src/test/java</source>
+                            </sources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- Spotless -->
+            <plugin>
+                <groupId>com.diffplug.spotless</groupId>
+                <artifactId>spotless-maven-plugin</artifactId>
+                <version>${spotless.maven.plugin.version}</version>
+                <configuration>
+                    <scala>
+                        <scalafmt>
+                            <version>3.8.3</version>
+                            <file>${project.basedir}/.scalafmt.conf</file>
+                        </scalafmt>
+                    </scala>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>spotless-check</id>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>apply</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
 
 
+            <plugin>
+                <groupId>net.alchim31.maven</groupId>
+                <artifactId>scala-maven-plugin</artifactId>
+                <version>${scala.maven.plugin.version}</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>compile</goal>
+                            <goal>testCompile</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <scalaVersion>${scala.version}</scalaVersion>
+                    <args>
+                        <arg>-deprecation</arg>
+                        <arg>-feature</arg>
+                    </args>
+                </configuration>
+            </plugin>
 
-      <plugin>
-        <groupId>net.alchim31.maven</groupId>
-        <artifactId>scala-maven-plugin</artifactId>
-        <version>${scala.maven.plugin.version}</version>
-        <executions>
-          <execution>
-            <goals>
-              <goal>compile</goal>
-              <goal>testCompile</goal>
-            </goals>
-          </execution>
-        </executions>
-        <configuration>
-          <scalaVersion>${scala.version}</scalaVersion>
-          <args>
-            <arg>-deprecation</arg>
-            <arg>-feature</arg>
-          </args>
-        </configuration>
-      </plugin>
-
-    </plugins>
-  </build>
+        </plugins>
+    </build>
 
 </project>

@@ -18,7 +18,6 @@ object service extends std.On[Service]:
       else put(n + 1).andThen(tell(s"served $user")).as(s"${c.greeting} $user")
     yield reply
 
-
   @main def serviceDemo(): Unit =
     val dayProgram: List[String] ! Service =
       for
@@ -32,36 +31,35 @@ object service extends std.On[Service]:
     // the handlers: a config, a log collected, a counter from 0
     val readerConfig: ReaderHandler[Config] = reader(Config("hello", 2))
 
-
     val st1: (Int, (List[String], List[String])) ! Pure = state(0)(
       writerHandler(
-        readerConfig(dayProgram)
-      )
+        readerConfig(dayProgram),
+      ),
     )
     val o1: (Int, (List[String], List[String])) = run(st1)
     println(s"o1=$o1")
     // (2,(List(served ann, served bob, refused cid: busy),List(hello ann, hello bob, try later)))
 
-
     val readerConfig2: ReaderHandler[Config] = reader(Config("hi", 5))
     val o2: (Int, (List[String], List[String])) = run(
       state(0)(
         writerHandler(
-          readerConfig2(dayProgram)
-        )
-      )
+          readerConfig2(dayProgram),
+        ),
+      ),
     )
     println(s"o2=$o2")
     // (3,(List(served ann, served bob, served cid),List(hi ann, hi bob, hi cid)))
 
-
-
     val f: Int => Config => List[String] ! Service => (Int, (List[String], List[String])) ! Pure =
-      s0 => cfg => prg => state(s0)(
-        writerHandler(
-          reader(cfg)(prg)
-        )
-      )
+      s0 =>
+        cfg =>
+          prg =>
+            state(s0)(
+              writerHandler(
+                reader(cfg)(prg),
+              ),
+            )
     val o3 = run(f(1)(Config("Hello", 2))(dayProgram))
     println(s"o3=$o3")
     // o3=(2,(List(served ann, refused bob: busy, refused cid: busy),List(Hello ann, try later, try later)))
