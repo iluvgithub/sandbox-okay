@@ -1,9 +1,9 @@
 package okay.sandbox.simple
- 
+
 import okay.effects.*
 import okay.effects.std.*
 // Dsl
-type Failing[X] = (Error % String)[X]
+type Failing[X] = (Throws % String)[X]
 
 // constr
 object Failing extends std.On[Failing]:

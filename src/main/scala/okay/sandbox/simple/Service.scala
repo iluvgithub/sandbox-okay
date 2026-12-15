@@ -4,7 +4,6 @@ import okay.effects.*
 import okay.effects.std.*
 
 case class Config(greeting: String, limit: Int)
-
 // https://okay-effects.github.io/start.html
 type Service[X] = (Reader % Config + Writer % String + State % Int)[X]
 
@@ -26,12 +25,12 @@ object service extends std.On[Service]:
         c <- service.serve("cid")
       yield List(a, b, c)
 
-    val writerHandler: WriterHandler[String] = writer[String]
+    val writerHandler: WriterHandler[String] = Writer.run[String]
 
     // the handlers: a config, a log collected, a counter from 0
-    val readerConfig: ReaderHandler[Config] = reader(Config("hello", 2))
+    val readerConfig: ReaderHandler[Config] = Reader.run(Config("hello", 2))
 
-    val st1: (Int, (List[String], List[String])) ! Pure = state(0)(
+    val st1: (Int, (List[String], List[String])) ! Pure = State.run(0)(
       writerHandler(
         readerConfig(dayProgram),
       ),
@@ -40,9 +39,9 @@ object service extends std.On[Service]:
     println(s"o1=$o1")
     // (2,(List(served ann, served bob, refused cid: busy),List(hello ann, hello bob, try later)))
 
-    val readerConfig2: ReaderHandler[Config] = reader(Config("hi", 5))
+    val readerConfig2: ReaderHandler[Config] = Reader.run(Config("hi", 5))
     val o2: (Int, (List[String], List[String])) = run(
-      state(0)(
+      State.run(0)(
         writerHandler(
           readerConfig2(dayProgram),
         ),
@@ -55,9 +54,9 @@ object service extends std.On[Service]:
       s0 =>
         cfg =>
           prg =>
-            state(s0)(
+            State.run(s0)(
               writerHandler(
-                reader(cfg)(prg),
+                Reader.run(cfg)(prg),
               ),
             )
     val o3 = run(f(1)(Config("Hello", 2))(dayProgram))
